@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DesignFlow: product design studio</title>
+<meta name="description" content="DesignFlow designs web apps, dashboards and websites, down to the last button.">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="#main" aria-label="DesignFlow, back to top"><i aria-hidden="true"></i>DesignFlow</a>
+  <nav class="seg" data-seg aria-label="Sections">
+    <span class="seg-pill" aria-hidden="true"></span>
+    <a href="#work">Work</a><a href="#bench">Components</a><a href="#process">Process</a>
+  </nav>
+  <a class="btn btn-primary btn-sm" href="#start">Start a project</a>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1><span class="soft">Interfaces that</span> feel good to <button class="keycap" id="keycap" type="button"><span>press</span></button></h1>
+      <p class="lead">DesignFlow is a product design studio. We design web apps, dashboards and websites, down to the last button.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#start">Start a project <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></a>
+        <a class="btn btn-raised" href="#work">See the work</a>
+      </div>
+    </div>
+
+    <div class="console" role="group" aria-label="Tune this site">
+      <div class="console-head"><span>Tune this site</span><button class="link" id="reset" type="button">Reset</button></div>
+      <div class="dial-well">
+        <svg class="ticks" viewBox="0 0 280 280" aria-hidden="true"></svg>
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Corner roundness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+      </div>
+      <div class="dial-read"><span>Roundness</span><output id="dialOut" class="num">50</output></div>
+      <div class="keys" role="radiogroup" aria-label="Accent colour">
+        <button type="button" role="radio" data-accent="indigo" aria-label="Indigo"></button>
+        <button type="button" role="radio" data-accent="tomato" aria-label="Tomato"></button>
+        <button type="button" role="radio" data-accent="pine" aria-label="Pine"></button>
+        <button type="button" role="radio" data-accent="plum" aria-label="Plum"></button>
+      </div>
+      <div class="console-foot">
+        <label class="switch"><input type="checkbox" id="dark" role="switch"><i></i>Dark</label>
+        <label class="switch"><input type="checkbox" id="sound" role="switch"><i></i>Clicks</label>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap block">
+    <div class="block-head"><h2>Work you can use</h2><p>Three concept products, built as live interfaces. Click anything.</p></div>
+    <div class="work">
+      <article class="tray w-wide">
+        <div class="stage">
+          <div class="ui tally">
+            <div class="ui-head">
+              <div><span class="lab">Orders</span><strong class="big num" id="tallyNum"></strong><span class="delta" id="tallyDelta"></span></div>
+              <div class="seg seg-s" data-seg role="group" aria-label="Range"><span class="seg-pill" aria-hidden="true"></span>
+                <button type="button" data-range="7D" aria-pressed="true">7D</button><button type="button" data-range="1M" aria-pressed="false">1M</button><button type="button" data-range="6M" aria-pressed="false">6M</button></div>
+            </div>
+            <div class="bars" id="bars"></div>
+          </div>
+        </div>
+        <div class="cap"><h3>Tally</h3><p>Order dashboard. One number, one chart, one question answered.</p></div>
+      </article>
+
+      <article class="tray">
+        <div class="stage">
+          <div class="ui fern">
+            <span class="lab">Table for two</span>
+            <div class="days" role="radiogroup" aria-label="Day" id="days"></div>
+            <div class="times" role="radiogroup" aria-label="Time" id="times"></div>
+            <button class="btn btn-primary btn-full morph" id="book" type="button"><span class="m-idle">Book <b id="bookWhen"></b></span><span class="m-busy" aria-hidden="true"><i class="spin"></i></span><span class="m-done" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4.5 10.5 3.6 3.6 7.4-8"/></svg>Booked</span></button>
+          </div>
+        </div>
+        <div class="cap"><h3>Fern</h3><p>Restaurant booking in three taps.</p></div>
+      </article>
+
+      <article class="tray">
+        <div class="stage">
+          <div class="ui relay">
+            <div class="stack" id="stack" data-open="false">
+              <div class="note"><i style="--c:var(--accent)"></i><div><b>Build finished</b><span>Web app, 2 min ago</span></div></div>
+              <div class="note"><i style="--c:#c98a12"></i><div><b>Review requested</b><span>Checkout flow, 9 min ago</span></div></div>
+              <div class="note"><i style="--c:#2d8a5f"></i><div><b>Handoff approved</b><span>Settings, 1 hour ago</span></div></div>
+            </div>
+            <button class="btn btn-raised btn-sm" id="stackBtn" type="button" aria-expanded="false" aria-controls="stack">Show all 3</button>
+          </div>
+        </div>
+        <div class="cap"><h3>Relay</h3><p>Team updates that stay out of the way until you ask.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="bench" class="wrap block">
+    <div class="block-head"><h2>Every part, on the bench</h2><p>We tune components one at a time before they go near a page. Try each one.</p></div>
+    <div class="bench">
+      <div class="cell c2"><div class="demo row"><button class="btn btn-primary" type="button">Primary</button><button class="btn btn-raised" type="button">Raised</button><button class="btn btn-wipe" type="button"><span>Wipe</span></button><button class="btn btn-primary" type="button" disabled>Disabled</button></div><h3>Buttons</h3><p>Lift 2px on hover, shrink to 97% on press. The press is faster than the release.</p></div>
+      <div class="cell"><div class="demo"><button class="btn btn-raised copy" id="copy" type="button"><span class="swap"><span>Copy link</span><span>Copied</span></span></button></div><h3>Copy</h3><p>The label changes in place, so nothing around it moves.</p></div>
+      <div class="cell"><div class="demo"><div class="stepper" role="group" aria-label="Seats"><button type="button" data-step="-1" aria-label="Remove a seat">−</button><output class="num" id="seats" aria-live="polite"></output><button type="button" data-step="1" aria-label="Add a seat">+</button></div></div><h3>Stepper</h3><p>Digits roll up or down to show which way the value went.</p></div>
+      <div class="cell"><div class="demo"><label class="check"><input type="checkbox"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.6 3.6 7.4-8"/></svg></i><span>Send the weekly report</span></label></div><h3>Checkbox</h3><p>The tick is drawn, not faded. It takes 220ms.</p></div>
+      <div class="cell"><div class="demo"><button class="btn btn-hold" id="hold" type="button"><i aria-hidden="true"></i><span>Hold to delete</span></button></div><h3>Hold to confirm</h3><p>Let go early and it drains back. No dialog needed.</p></div>
+      <div class="cell c2"><div class="demo"><form class="field" id="mailForm" novalidate><label for="mail">Work email</label><div class="field-row"><input id="mail" type="email" autocomplete="off" placeholder="you@company.com" aria-describedby="mailMsg"><button class="btn btn-primary btn-sm" type="submit">Check</button></div><p id="mailMsg" role="status">We only check the format. Nothing is sent.</p></form></div><h3>Input</h3><p>Errors say what to fix, and clear as soon as you fix it.</p></div>
+      <div class="cell c2"><div class="demo"><button class="btn btn-raised" id="toastBtn" type="button">Archive item</button></div><h3>Toast</h3><p>Rises from the edge, offers an undo, and waits while you hover.</p></div>
+      <div class="cell c2"><div class="demo acc"><details><summary>Why animate this?<i aria-hidden="true"></i></summary><p>So you see where the answer came from, and where it goes when you close it.</p></details></div><h3>Accordion</h3><p>Opens from the question. The plus turns into a close mark.</p></div>
+    </div>
+  </section>
+
+  <section id="process" class="wrap block">
+    <div class="block-head"><h2>Four weeks, start to handoff</h2><p>A typical plan for one product. Pick a stage to see what you get.</p></div>
+    <div class="plan">
+      <div class="weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
+      <div class="lanes" role="tablist" aria-label="Stages">
+        <button role="tab" type="button" style="--s:1;--e:3" aria-selected="true" aria-controls="stageOut" data-t="You get a one-page brief: who it is for, what they need to do, and how we will know it works.">Brief</button>
+        <button role="tab" type="button" style="--s:2;--e:5" aria-selected="false" tabindex="-1" aria-controls="stageOut" data-t="You get two directions for the hardest screen, clickable, so you choose by using them.">Explore</button>
+        <button role="tab" type="button" style="--s:4;--e:8" aria-selected="false" tabindex="-1" aria-controls="stageOut" data-t="You get every screen and state, including empty, loading and error, with a review twice a week.">Design</button>
+        <button role="tab" type="button" style="--s:7;--e:9" aria-selected="false" tabindex="-1" aria-controls="stageOut" data-t="You get the component library, motion values and a walkthrough for your developers.">Hand off</button>
+      </div>
+      <p class="stage-out" id="stageOut" role="tabpanel" tabindex="0"></p>
+    </div>
+  </section>
+
+  <section id="start" class="wrap block start">
+    <form id="brief">
+      <h2 class="madlib">We need <label><span class="sr">What</span><select name="what"><option>a dashboard</option><option>a website</option><option>a mobile app</option><option>a design system</option></select></label> for <label><span class="sr">Who</span><select name="who"><option>our customers</option><option>our own team</option><option>a new product</option></select></label>, ready <span class="nb"><label><span class="sr">When</span><select name="when"><option>next month</option><option>this quarter</option><option>when it is right</option></select></label>.</span></h2>
+      <div class="row">
+        <button class="btn btn-onaccent" type="submit">Email this brief <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg></button>
+        <button class="btn btn-ghost" id="copyBrief" type="button"><span class="swap"><span>Copy as text</span><span>Copied</span></span></button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="word" id="word" aria-hidden="true"></div>
+  <div class="foot"><span>DesignFlow, product design studio</span><a class="link" href="#main">Back to top</a></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span><button class="link" type="button" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body>
+</html>
